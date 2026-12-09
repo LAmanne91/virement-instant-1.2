@@ -7,48 +7,91 @@
   <style>
     :root {
       --primary: #007a5e;
+      --primary-dark: #005b45;
       --primary-soft: rgba(0, 122, 94, 0.12);
-      --bg: #f4f6f8;
+      --danger: #dc2626;
+      --danger-full: #b91c1c;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --bg: #f3f5f7;
       --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      user-select: none;
     }
 
     html, body {
       margin: 0;
       padding: 0;
-      width: 100vw;
-      height: 100dvh;
-      overflow: hidden;
+      width: 100%;
+      min-height: 100dvh;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
+      overflow-x: hidden;
     }
 
     .app-full {
       width: 100%;
-      height: 100%;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      position: relative;
       background: var(--bg);
     }
 
     .topbar {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
+      padding: 13px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .topbar.bank-revolut {
+      background: #0b0e14;
+      color: #ffffff;
+      border-bottom-color: #1f2937;
+    }
+
+    .topbar.bank-revolut .bank-sub {
+      color: #9ca3af;
+    }
+
+    .topbar.bank-revolut .gear-btn {
+      background: #161b26;
+      border-color: #273043;
+      color: #ffffff;
+    }
+
+    .topbar.bank-ca {
+      background: linear-gradient(90deg, #006e56 0%, #008568 100%);
+      color: #ffffff;
+      border-bottom: none;
+    }
+
+    .topbar.bank-ca .bank-sub {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .topbar.bank-ca .gear-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .topbar.bank-bnp {
+      background: #ffffff;
+      border-bottom: 2px solid #00915a;
+      color: #0f172a;
     }
 
     .bank-brand {
@@ -59,17 +102,18 @@
     }
 
     .bank-logo-box {
-      height: 36px;
-      min-width: 44px;
-      max-width: 130px;
+      height: 38px;
+      min-width: 48px;
+      max-width: 135px;
       padding: 4px 8px;
       border-radius: 10px;
-      background: #fff;
+      background: #ffffff;
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .bank-logo-box img {
@@ -80,196 +124,258 @@
     }
 
     .bank-fallback-code {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--primary);
-      white-space: nowrap;
     }
 
     .bank-title {
       font-size: 16px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-weight: 800;
+      letter-spacing: -0.2px;
     }
 
     .bank-sub {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--muted);
+      cursor: pointer;
     }
 
     .gear-btn {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: 1px solid var(--border);
-      background: #f9fafb;
+      background: #f8fafc;
       color: var(--text);
-      font-size: 17px;
+      font-size: 18px;
       cursor: pointer;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
     }
 
     .screen {
       flex: 1;
-      padding: 16px 18px 20px;
+      padding: 18px 16px 22px;
       display: none;
       flex-direction: column;
       justify-content: space-between;
-      overflow-y: auto;
+      gap: 14px;
     }
 
     .screen.active {
       display: flex;
     }
 
-    .recipient-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .bank-card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 13px;
-      align-self: center;
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      margin-bottom: 14px;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
-    .amount-panel {
-      background: var(--card);
-      border: 2px solid var(--primary);
-      border-radius: 22px;
-      padding: 16px;
-      margin: 12px 0;
-      text-align: center;
-      cursor: pointer;
-      transition: box-shadow 0.2s ease, transform 0.15s ease;
+    .bank-card.glow-gain {
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.2), 0 8px 24px rgba(22, 163, 74, 0.14);
+      border-color: rgba(22, 163, 74, 0.45);
     }
 
-    .amount-panel.editing {
-      box-shadow: 0 0 0 4px var(--primary-soft);
+    .bank-card.glow-refund {
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.2), 0 8px 24px rgba(220, 38, 38, 0.14);
+      border-color: rgba(220, 38, 38, 0.45);
     }
 
-    .amount-caption {
-      font-size: 12px;
+    .card-kicker {
+      font-size: 11px;
       font-weight: 700;
-      color: var(--primary);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--muted);
       margin-bottom: 6px;
     }
 
-    .amount-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 8px;
-      overflow: hidden;
+    .holder-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
     }
 
-    .amount-value {
-      font-size: clamp(32px, 8.5vw, 44px);
+    .holder-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .amount-card {
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .amount-card.editing {
+      border: 1.5px solid var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-soft);
+    }
+
+    .amount-input-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--primary);
+      padding: 8px 4px 10px;
+      margin-top: 6px;
+    }
+
+    .amount-number {
+      font-size: clamp(34px, 9vw, 44px);
       font-weight: 800;
       letter-spacing: -1px;
+      color: var(--text);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
-    .amount-euro {
-      font-size: 26px;
-      font-weight: 700;
+    .amount-currency {
+      font-size: 28px;
+      font-weight: 800;
       color: var(--primary);
+      margin-left: 8px;
     }
 
-    .methods-strip {
+    .methods-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1.35fr 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
-    .method-chip {
+    .method-btn {
       background: var(--card);
       border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 8px 6px;
-      min-height: 46px;
+      border-radius: 16px;
+      padding: 10px 8px;
+      min-height: 58px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      touch-action: manipulation;
     }
 
-    .method-chip.selected {
+    .method-btn.selected {
       border-color: var(--primary);
       background: var(--primary-soft);
     }
 
-    .card-brand-img {
-      height: 24px;
-      max-width: 72px;
+    .cb-logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 38px;
+    }
+
+    .cb-logo-wrap img {
+      height: 38px;
+      width: auto;
+      max-width: 100%;
       object-fit: contain;
       display: block;
     }
 
-    .logo-pp {
+    .logo-paypal {
       color: #003087;
-      font-weight: 800;
+      font-weight: 900;
       font-style: italic;
+      font-size: 16px;
+      letter-spacing: -0.3px;
+    }
+
+    .logo-paypal span {
+      color: #0079c1;
+    }
+
+    .logo-applepay {
+      background: #000000;
+      color: #ffffff;
+      padding: 6px 11px;
+      border-radius: 8px;
       font-size: 14px;
-    }
-
-    .logo-ap {
-      background: #000;
-      color: #fff;
-      padding: 3px 8px;
-      border-radius: 6px;
-      font-size: 12px;
       font-weight: 700;
+      letter-spacing: -0.2px;
     }
 
-    /* Pavé numérique masqué tant qu'on ne clique pas sur le montant */
-    .keypad-drawer {
+    .method-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .method-pill.apple-pay {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .method-pill.paypal {
+      background: #e0f2fe;
+      color: #003087;
+      font-style: italic;
+    }
+
+    .method-pill.cb {
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    .keypad-box {
       display: none;
       flex-direction: column;
       gap: 8px;
       margin-bottom: 12px;
     }
 
-    .keypad-drawer.open {
+    .keypad-box.open {
       display: flex;
     }
 
-    .keypad {
+    .keypad-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
-    .key-btn {
+    .k-btn {
       height: 50px;
       border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 700;
       cursor: pointer;
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      touch-action: manipulation;
     }
 
-    .key-btn:active {
-      background: #e5e7eb;
+    .k-btn:active {
+      background: #e2e8f0;
     }
 
-    .done-edit-btn {
+    .k-close {
       width: 100%;
-      padding: 9px;
+      padding: 10px;
       border-radius: 12px;
       border: 1px solid var(--primary);
       background: var(--primary-soft);
@@ -277,115 +383,272 @@
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
-    .pay-cta {
+    .primary-btn {
       width: 100%;
-      height: 52px;
+      height: 54px;
       border: none;
-      border-radius: 999px;
+      border-radius: 16px;
       background: var(--primary);
-      color: #fff;
+      color: #ffffff;
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(0, 122, 94, 0.22);
+      touch-action: manipulation;
     }
 
-    /* Écran compte Chris Henri */
-    .session-banner {
-      background: var(--primary);
-      color: #fff;
-      border-radius: 14px;
-      padding: 11px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .account-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 12px;
-    }
-
-    .balance-big {
-      font-size: clamp(32px, 8vw, 42px);
+    .danger-btn {
+      width: 100%;
+      height: 54px;
+      border: none;
+      border-radius: 16px;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 16px;
       font-weight: 800;
-      margin: 8px 0;
-      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.28);
+      touch-action: manipulation;
     }
 
-    .delta-pill {
+    .secondary-btn {
+      width: 100%;
+      height: 48px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+
+    .balance-amount {
+      font-size: clamp(34px, 9vw, 44px);
+      font-weight: 900;
+      color: var(--text);
+      margin: 10px 0 12px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -1px;
+    }
+
+    .received-badge {
       display: inline-block;
       background: #dcfce7;
-      color: #166534;
-      font-size: 12px;
+      color: #15803d;
+      font-size: 13px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
     }
 
-    .tx-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      margin-top: 8px;
+    .received-badge.refunded {
+      background: var(--danger-soft);
+      color: var(--danger);
     }
 
-    .tx-meta {
+    .transfers-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tx-banner {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 15px 16px;
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      animation: bannerEnter 0.28s ease-out;
+      touch-action: manipulation;
+    }
+
+    @keyframes bannerEnter {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tx-banner:active {
+      transform: scale(0.99);
+    }
+
+    .tx-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tx-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .tx-bank-thumb {
+      width: 38px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .tx-bank-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .tx-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .tx-sub {
       font-size: 12px;
       color: var(--muted);
-      margin-top: 6px;
-      line-height: 1.45;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    /* Overlay validation central : juste en gros VALIDER */
+    .tx-plus {
+      font-size: 16px;
+      font-weight: 800;
+      color: #16a34a;
+      white-space: nowrap;
+    }
+
+    .tx-minus {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--danger);
+      white-space: nowrap;
+    }
+
+    .detail-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      gap: 12px;
+    }
+
+    .detail-line:last-child {
+      border-bottom: none;
+    }
+
+    .detail-label {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .detail-val {
+      color: var(--text);
+      font-weight: 700;
+      text-align: right;
+      word-break: break-word;
+    }
+
     .overlay-pay {
       position: fixed;
       inset: 0;
       background: rgba(10, 12, 16, 0.94);
-      backdrop-filter: blur(12px);
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      z-index: 30;
+      color: #ffffff;
+      z-index: 100;
       text-align: center;
       padding: 24px;
+      transition: background 0.22s ease;
     }
 
     .overlay-pay.show {
       display: flex;
     }
 
+    .overlay-pay.full-red {
+      background: var(--danger-full);
+    }
+
+    .overlay-pay.fraud-mode {
+      background: #111827;
+    }
+
+    .fraud-box {
+      display: none;
+      max-width: 340px;
+      background: #1f2937;
+      border: 1px solid #f59e0b;
+      border-radius: 18px;
+      padding: 20px;
+      color: #fef3c7;
+    }
+
+    .overlay-pay.fraud-mode .fraud-box {
+      display: block;
+    }
+
+    .overlay-pay.fraud-mode .vibrate-group {
+      display: none;
+    }
+
     .ring-wrap {
       width: 124px;
       height: 124px;
       position: relative;
-      display: grid;
-      place-items: center;
-      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 18px 0;
     }
 
     .ring-circle {
       width: 112px;
       height: 112px;
       border-radius: 50%;
-      border: 4px solid rgba(255, 255, 255, 0.22);
+      border: 4px solid rgba(255, 255, 255, 0.24);
       border-top-color: #34d399;
-      animation: spin 0.75s linear infinite;
+      animation: spin 0.78s linear infinite;
       position: absolute;
     }
 
@@ -410,25 +673,86 @@
       transform: scale(1);
     }
 
+    .cross-icon {
+      display: none;
+      font-size: 56px;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1;
+    }
+
     .big-validate-text {
-      font-size: 40px;
+      font-size: 38px;
       font-weight: 900;
       letter-spacing: 2px;
       color: #ffffff;
+    }
+
+    .err-top-msg,
+    .err-bottom-msg {
+      display: none;
+      text-transform: uppercase;
+      color: #ffffff;
+      font-weight: 900;
+    }
+
+    .err-top-msg {
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    .err-bottom-msg {
+      font-size: 34px;
+      letter-spacing: 1.5px;
+    }
+
+    .overlay-pay.error-shown .ring-circle {
+      animation: none;
+      border-color: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .overlay-pay.error-shown .checkmark,
+    .overlay-pay.error-shown .big-validate-text {
+      display: none;
+    }
+
+    .overlay-pay.error-shown .cross-icon,
+    .overlay-pay.error-shown .err-top-msg,
+    .overlay-pay.error-shown .err-bottom-msg {
+      display: block;
+    }
+
+    .vibrate-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .soft-vibrate {
+      animation: softShake 0.36s ease-in-out;
+    }
+
+    @keyframes softShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-4px); }
+      40% { transform: translateX(4px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
     }
 
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
 
-    /* Modale banques */
     .modal-bank {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(15, 23, 42, 0.5);
       display: none;
       align-items: flex-end;
-      z-index: 40;
+      z-index: 110;
     }
 
     .modal-bank.show {
@@ -440,315 +764,734 @@
       background: var(--card);
       border-radius: 24px 24px 0 0;
       padding: 20px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.15);
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+
+    .sender-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 14px;
+      outline: none;
     }
 
     .bank-option {
       width: 100%;
-      padding: 12px 14px;
+      padding: 13px 14px;
       margin-bottom: 8px;
-      border-radius: 12px;
+      border-radius: 14px;
       border: 1px solid var(--border);
       background: var(--card);
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .bank-option-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .bank-option img {
-      height: 24px;
-      width: 44px;
+      height: 26px;
+      width: 48px;
       object-fit: contain;
     }
   </style>
 </head>
 <body>
   <div class="app-full">
-    <!-- Barre supérieure -->
-    <div class="topbar">
+    <div class="topbar bank-ca" id="topbar">
       <div class="bank-brand">
-        <div class="bank-logo-box" id="bankLogoBox">
+        <div class="bank-logo-box">
           <img id="bankHeaderImg" src="logo-ca.png" alt="Crédit Agricole" onerror="this.style.display='none'; document.getElementById('bankFallbackCode').style.display='inline';" />
           <span id="bankFallbackCode" class="bank-fallback-code" style="display:none;">CA</span>
         </div>
         <div>
           <div class="bank-title" id="bankName">Crédit Agricole</div>
-          <div class="bank-sub">Virement instantané</div>
+          <div class="bank-sub" id="bankSub" title="Double-clic : contrôle anti-fraude">Compte Courant • Virement instantané</div>
         </div>
       </div>
-      <button type="button" class="gear-btn" id="gearBtn" title="Changer d'interface">⚙</button>
+      <button type="button" class="gear-btn" id="gearBtn" aria-label="Paramètres">⚙</button>
     </div>
 
-    <!-- Écran 1 : Virement -->
     <div class="screen active" id="screenTransfer">
       <div>
-        <div class="recipient-pill">
-          <span>Bénéficiaire :</span>
-          <strong>Chris Henri</strong>
+        <div class="bank-card">
+          <div class="card-kicker">Bénéficiaire</div>
+          <div class="holder-name">Chris Henri</div>
+          <div class="holder-sub">FR76 •••• •••• •••• •••• 9034</div>
         </div>
 
-        <div class="amount-panel" id="amountPanel" title="Cliquez pour modifier le montant">
-          <div class="amount-caption" id="amountCaption">Montant (cliquer pour modifier)</div>
-          <div class="amount-row">
-            <span class="amount-value" id="amountDisplay">1 000</span>
-            <span class="amount-euro">€</span>
+        <div class="bank-card amount-card" id="amountCard">
+          <div class="card-kicker">Montant du virement</div>
+          <div class="amount-input-line">
+            <span class="amount-number" id="amountDisplay">1 000</span>
+            <span class="amount-currency">€</span>
           </div>
         </div>
 
-        <div class="methods-strip">
-          <button type="button" class="method-chip" data-method="CB">
-            <img src="logo-cb-visa-mc.png" alt="CB Visa Mastercard" class="card-brand-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-            <span style="display:none;font-weight:800;color:#004c97;">CB</span>
+        <div class="methods-grid">
+          <button type="button" class="method-btn" data-method="CB">
+            <span class="cb-logo-wrap">
+              <img src="logo-cb-visa-mc.png" alt="CB Visa Mastercard" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <span style="display:none;align-items:center;gap:5px;">
+                <span style="background:linear-gradient(180deg,#004c97,#008a4b);color:#fff;font-weight:900;font-size:13px;padding:4px 7px;border-radius:5px;">CB</span>
+                <span style="color:#1a1f71;font-weight:900;font-style:italic;font-size:13px;">VISA</span>
+                <span style="display:inline-flex;align-items:center;">
+                  <span style="width:12px;height:12px;border-radius:50%;background:#eb001b;display:inline-block;"></span>
+                  <span style="width:12px;height:12px;border-radius:50%;background:#f79e1b;display:inline-block;margin-left:-5px;"></span>
+                </span>
+              </span>
+            </span>
           </button>
-          <button type="button" class="method-chip" data-method="PayPal">
-            <span class="logo-pp">PayPal</span>
+
+          <button type="button" class="method-btn" data-method="PayPal">
+            <span class="logo-paypal">Pay<span>Pal</span></span>
           </button>
-          <button type="button" class="method-chip selected" data-method="Apple Pay">
-            <span class="logo-ap"> Pay</span>
+
+          <button type="button" class="method-btn selected" data-method="Apple Pay">
+            <span class="logo-applepay"> Pay</span>
           </button>
         </div>
 
-        <!-- Pavé numérique : affiché uniquement au clic sur le montant -->
-        <div class="keypad-drawer" id="keypadDrawer">
-          <div class="keypad">
-            <button type="button" class="key-btn" data-digit="1">1</button>
-            <button type="button" class="key-btn" data-digit="2">2</button>
-            <button type="button" class="key-btn" data-digit="3">3</button>
-            <button type="button" class="key-btn" data-digit="4">4</button>
-            <button type="button" class="key-btn" data-digit="5">5</button>
-            <button type="button" class="key-btn" data-digit="6">6</button>
-            <button type="button" class="key-btn" data-digit="7">7</button>
-            <button type="button" class="key-btn" data-digit="8">8</button>
-            <button type="button" class="key-btn" data-digit="9">9</button>
-            <button type="button" class="key-btn" id="clearBtn">C</button>
-            <button type="button" class="key-btn" data-digit="0">0</button>
-            <button type="button" class="key-btn" id="backBtn">⌫</button>
+        <div class="keypad-box" id="keypadBox">
+          <div class="keypad-grid">
+            <button type="button" class="k-btn" data-digit="1">1</button>
+            <button type="button" class="k-btn" data-digit="2">2</button>
+            <button type="button" class="k-btn" data-digit="3">3</button>
+            <button type="button" class="k-btn" data-digit="4">4</button>
+            <button type="button" class="k-btn" data-digit="5">5</button>
+            <button type="button" class="k-btn" data-digit="6">6</button>
+            <button type="button" class="k-btn" data-digit="7">7</button>
+            <button type="button" class="k-btn" data-digit="8">8</button>
+            <button type="button" class="k-btn" data-digit="9">9</button>
+            <button type="button" class="k-btn" id="clearBtn">C</button>
+            <button type="button" class="k-btn" data-digit="0">0</button>
+            <button type="button" class="k-btn" id="backBtn">⌫</button>
           </div>
-          <button type="button" class="done-edit-btn" id="closeKeypadBtn">Masquer le pavé</button>
+          <button type="button" class="k-close" id="closeKeypadBtn">OK</button>
         </div>
       </div>
 
-      <button type="button" class="pay-cta" id="confirmBtn">Valider le virement</button>
+      <button type="button" class="primary-btn" id="confirmBtn">Valider</button>
     </div>
 
-    <!-- Écran 2 : Compte Chris Henri -->
     <div class="screen" id="screenAccount">
       <div>
-        <div class="session-banner">
-          <span>Cumul de la session</span>
-          <span id="bannerCumul">+ 1 000 €</span>
+        <div class="bank-card" id="balanceCard">
+          <div class="card-kicker">Titulaire du compte</div>
+          <div class="holder-name">Chris Henri</div>
+          <div class="holder-sub" id="accountBankSub">Compte Courant • Crédit Agricole</div>
+          <div class="balance-amount" id="balanceDisplay">9 034 €</div>
+          <span class="received-badge" id="deltaDisplay">+ 1 000 € reçu</span>
         </div>
 
-        <div class="account-card">
-          <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;">
-            Titulaire du compte
-          </div>
-          <div style="font-size:18px;font-weight:700;margin-top:2px;">Chris Henri</div>
-          <div style="font-size:12px;color:var(--muted);" id="accountBankSub">Compte Courant • Crédit Agricole</div>
-          <div class="balance-big" id="balanceDisplay">9 034 €</div>
-          <span class="delta-pill" id="deltaDisplay">+ 1 000 € reçu</span>
-        </div>
+        <div class="card-kicker" style="padding-left:4px;">Historique des virements (cliquer pour détails)</div>
+        <div class="transfers-stack" id="transfersStack"></div>
+      </div>
 
-        <div class="account-card">
-          <div style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;">
-            Dernière opération
+      <button type="button" class="primary-btn" id="newTransferBtn">Nouveau virement</button>
+    </div>
+
+    <div class="screen" id="screenDetail">
+      <div>
+        <div class="bank-card">
+          <div class="card-kicker">Informations du transfert</div>
+          <div class="detail-line">
+            <span class="detail-label">Statut</span>
+            <span class="detail-val" id="detailStatus">Transfert réussi</span>
           </div>
-          <div class="tx-row">
-            <strong>Transfert réussi</strong>
-            <strong id="txAmount" style="color:#16a34a;">+ 1 000 €</strong>
+          <div class="detail-line">
+            <span class="detail-label">Montant</span>
+            <span class="detail-val" id="detailAmount">1 000 €</span>
           </div>
-          <div class="tx-meta" id="txDetails">
-            IBAN : FR76 3000 6000 0112 3456 7890 189<br />
-            Date : —
+          <div class="detail-line">
+            <span class="detail-label">Émetteur</span>
+            <span class="detail-val" id="detailSender">Émetteur externe</span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">Bénéficiaire</span>
+            <span class="detail-val">Chris Henri</span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">Banque</span>
+            <span class="detail-val" id="detailBank">Crédit Agricole</span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">Moyen</span>
+            <span class="detail-val" id="detailMethod"></span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">IBAN</span>
+            <span class="detail-val" id="detailIban">FR76 3000 6000 0112 3456 7890 189</span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">Référence</span>
+            <span class="detail-val" id="detailRef">VIR-9034-01</span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">Date</span>
+            <span class="detail-val" id="detailDate">—</span>
           </div>
         </div>
       </div>
 
-      <button type="button" class="pay-cta" id="newTransferBtn">Nouveau virement</button>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button type="button" class="danger-btn" id="cancelTransferBtn">ANNULER le transfert</button>
+        <button type="button" class="secondary-btn" id="backToAccountBtn">Retour au compte</button>
+      </div>
     </div>
 
-    <!-- Validation centrale : uniquement VALIDER en gros -->
     <div class="overlay-pay" id="payOverlay">
-      <div class="ring-wrap">
-        <div class="ring-circle" id="ringCircle"></div>
-        <div class="checkmark" id="checkmark">✓</div>
+      <div class="vibrate-group" id="vibrateGroup">
+        <div class="err-top-msg">FOND INSUFFISANT</div>
+        <div class="ring-wrap">
+          <div class="ring-circle" id="ringCircle"></div>
+          <div class="checkmark" id="checkmark">✓</div>
+          <div class="cross-icon">✕</div>
+        </div>
+        <div class="big-validate-text">VALIDER</div>
+        <div class="err-bottom-msg">ERREUR</div>
       </div>
-      <div class="big-validate-text" id="bigValidateText">VALIDER</div>
+
+      <div class="fraud-box" id="fraudBox">
+        <div style="font-size:15px;font-weight:900;color:#fbbf24;margin-bottom:8px;">CONTRÔLE ANTI-FRAUDE</div>
+        <div style="font-size:13px;line-height:1.45;">
+          Vérification de sécurité en cours sur l'opération instantanée. Veuillez patienter...
+        </div>
+      </div>
     </div>
 
-    <!-- Sélecteur de banque -->
     <div class="modal-bank" id="bankModal">
       <div class="sheet">
-        <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:12px;text-transform:uppercase;">
-          Choisir l'interface bancaire
-        </div>
-        <button type="button" class="bank-option" data-bank="Crédit Agricole" data-img="logo-ca.png" data-code="CA" data-color="#007a5e">
-          <span class="bank-option-left"><img src="logo-ca.png" alt="Crédit Agricole" onerror="this.style.display='none';" /><span>Crédit Agricole</span></span>
+        <div class="card-kicker">Nom de l'émetteur (remboursement / détail)</div>
+        <input type="text" id="senderInput" class="sender-input" value="Émetteur externe" maxlength="40" />
+
+        <div class="card-kicker" style="margin-bottom:10px;">Choisir la banque</div>
+
+        <button type="button" class="bank-option" data-bank="Crédit Agricole" data-theme="bank-ca" data-img="logo-ca.png" data-code="CA" data-color="#007a5e">
+          <span class="bank-option-left">
+            <img src="logo-ca.png" alt="Crédit Agricole" onerror="this.style.display='none';" />
+            <span>Crédit Agricole</span>
+          </span>
           <span>●</span>
         </button>
-        <button type="button" class="bank-option" data-bank="HSBC" data-img="logo-hsbc.png" data-code="HSBC" data-color="#db0011">
-          <span class="bank-option-left"><img src="logo-hsbc.png" alt="HSBC" onerror="this.style.display='none';" /><span>HSBC</span></span>
+
+        <button type="button" class="bank-option" data-bank="BNP" data-theme="bank-bnp" data-img="logo-bnp.png" data-code="BNP" data-color="#00915a">
+          <span class="bank-option-left">
+            <img src="logo-bnp.png" alt="BNP" onerror="this.style.display='none';" />
+            <span>BNP</span>
+          </span>
           <span>●</span>
         </button>
-        <button type="button" class="bank-option" data-bank="BNP" data-img="logo-bnp.png" data-code="BNP" data-color="#00915a">
-          <span class="bank-option-left"><img src="logo-bnp.png" alt="BNP" onerror="this.style.display='none';" /><span>BNP</span></span>
+
+        <button type="button" class="bank-option" data-bank="Revolut" data-theme="bank-revolut" data-img="logo-revolut.png" data-code="R" data-color="#0075eb">
+          <span class="bank-option-left">
+            <img src="logo-revolut.png" alt="Revolut" onerror="this.style.display='none';" />
+            <span>Revolut</span>
+          </span>
           <span>●</span>
         </button>
-        <button type="button" class="bank-option" data-bank="Pennylane" data-img="logo-pennylane.png" data-code="PL" data-color="#1e1b4b">
-          <span class="bank-option-left"><img src="logo-pennylane.png" alt="Pennylane" onerror="this.style.display='none';" /><span>Pennylane</span></span>
+
+        <button type="button" class="bank-option" data-bank="HSBC" data-theme="bank-hsbc" data-img="logo-hsbc.png" data-code="HSBC" data-color="#db0011">
+          <span class="bank-option-left">
+            <img src="logo-hsbc.png" alt="HSBC" onerror="this.style.display='none';" />
+            <span>HSBC</span>
+          </span>
           <span>●</span>
         </button>
-        <button type="button" class="bank-option" data-bank="Revolut" data-img="logo-revolut.png" data-code="R" data-color="#0075eb">
-          <span class="bank-option-left"><img src="logo-revolut.png" alt="Revolut" onerror="this.style.display='none';" /><span>Revolut</span></span>
+
+        <button type="button" class="bank-option" data-bank="Pennylane" data-theme="bank-pl" data-img="logo-pennylane.png" data-code="PL" data-color="#1e1b4b">
+          <span class="bank-option-left">
+            <img src="logo-pennylane.png" alt="Pennylane" onerror="this.style.display='none';" />
+            <span>Pennylane</span>
+          </span>
           <span>●</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Fichier son Apple Pay à placer à côté de index.html sur GitHub -->
+  <audio id="applePayFailedAudio" preload="auto">
+    <source src="apple-pay-failed.mp3" type="audio/mpeg" />
+  </audio>
+
   <audio id="applePayAudio" preload="auto">
     <source src="apple-pay.mp3" type="audio/mpeg" />
     <source src="apple-pay.wav" type="audio/wav" />
   </audio>
 
   <script>
-    const INITIAL_BALANCE = 9034;
-    const FAKE_IBAN = "FR76 3000 6000 0112 3456 7890 189";
-
-    // Remise à 9034 uniquement à la réouverture / rechargement de la page
-    sessionStorage.removeItem("chrisHenriSession");
-    let currentBalance = INITIAL_BALANCE;
-    let sessionCumul = 0;
-
-    let digitsStr = "1000";
-    let selectedMethod = "Apple Pay";
-    let isBusy = false;
-
-    const amountPanel = document.getElementById("amountPanel");
-    const amountDisplay = document.getElementById("amountDisplay");
-    const keypadDrawer = document.getElementById("keypadDrawer");
-    const screenTransfer = document.getElementById("screenTransfer");
-    const screenAccount = document.getElementById("screenAccount");
-    const balanceDisplay = document.getElementById("balanceDisplay");
-    const deltaDisplay = document.getElementById("deltaDisplay");
-    const bannerCumul = document.getElementById("bannerCumul");
-    const txAmount = document.getElementById("txAmount");
-    const txDetails = document.getElementById("txDetails");
-    const payOverlay = document.getElementById("payOverlay");
-    const ringCircle = document.getElementById("ringCircle");
-    const checkmark = document.getElementById("checkmark");
-    const bankModal = document.getElementById("bankModal");
-    const bankNameEl = document.getElementById("bankName");
-    const bankHeaderImg = document.getElementById("bankHeaderImg");
-    const bankFallbackCode = document.getElementById("bankFallbackCode");
-    const accountBankSub = document.getElementById("accountBankSub");
-    const applePayAudio = document.getElementById("applePayAudio");
-
-    function formatEur(n) {
-      return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " €";
-    }
-
-    function formatNum(n) {
-      return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-    }
-
-    function renderAmount() {
-      const val = parseInt(digitsStr || "0", 10);
-      amountDisplay.textContent = formatNum(val);
-    }
-
-    function formatNowDate() {
-      const d = new Date();
-      return d.toLocaleDateString("fr-FR") + " à " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-    }
-
-    function playApplePaySound() {
-      if (applePayAudio && applePayAudio.currentSrc) {
-        applePayAudio.currentTime = 0;
-        applePayAudio.play().catch(() => playFallbackChime());
-      } else {
-        playFallbackChime();
-      }
-    }
-
-    function playFallbackChime() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const notes = [1046.5, 1318.5, 1567.98];
-        notes.forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.value = freq;
-          const t = ctx.currentTime + i * 0.08;
-          gain.gain.setValueAtTime(0.001, t);
-          gain.gain.exponentialRampToValueAtTime(0.16, t + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(t);
-          osc.stop(t + 0.35);
+    (function () {
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function () {});
         });
-      } catch (_) {}
-    }
+      }
 
-    function animateBalance(fromVal, toVal, duration = 1150) {
-      const start = performance.now();
-      function frame(now) {
-        const p = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        const val = fromVal + (toVal - fromVal) * eased;
-        balanceDisplay.textContent = formatEur(val);
-        if (p < 1) {
-          requestAnimationFrame(frame);
-        } else {
-          balanceDisplay.textContent = formatEur(toVal);
+      const INITIAL_BALANCE = 9034;
+      const FAKE_IBAN = "FR76 3000 6000 0112 3456 7890 189";
+      const SENDER_IBAN = "FR76 1820 6002 1098 7654 3210 044";
+
+      let currentBalance = INITIAL_BALANCE;
+      let digitsStr = "1000";
+      let selectedMethod = "Apple Pay";
+      let senderName = "Émetteur externe";
+      let currentBank = {
+        name: "Crédit Agricole",
+        theme: "bank-ca",
+        img: "logo-ca.png",
+        code: "CA",
+        color: "#007a5e"
+      };
+      let transfers = [];
+      let selectedTransferId = null;
+      let isBusy = false;
+
+      const topbar = document.getElementById("topbar");
+      const bankSub = document.getElementById("bankSub");
+      const amountCard = document.getElementById("amountCard");
+      const amountDisplay = document.getElementById("amountDisplay");
+      const keypadBox = document.getElementById("keypadBox");
+      const screenTransfer = document.getElementById("screenTransfer");
+      const screenAccount = document.getElementById("screenAccount");
+      const screenDetail = document.getElementById("screenDetail");
+      const balanceCard = document.getElementById("balanceCard");
+      const balanceDisplay = document.getElementById("balanceDisplay");
+      const deltaDisplay = document.getElementById("deltaDisplay");
+      const transfersStack = document.getElementById("transfersStack");
+      const payOverlay = document.getElementById("payOverlay");
+      const vibrateGroup = document.getElementById("vibrateGroup");
+      const ringCircle = document.getElementById("ringCircle");
+      const checkmark = document.getElementById("checkmark");
+      const bankModal = document.getElementById("bankModal");
+      const senderInput = document.getElementById("senderInput");
+      const bankNameEl = document.getElementById("bankName");
+      const bankHeaderImg = document.getElementById("bankHeaderImg");
+      const bankFallbackCode = document.getElementById("bankFallbackCode");
+      const accountBankSub = document.getElementById("accountBankSub");
+      const applePayFailedAudio = document.getElementById("applePayFailedAudio");
+      const applePayAudio = document.getElementById("applePayAudio");
+
+      function showScreen(target) {
+        screenTransfer.classList.remove("active");
+        screenAccount.classList.remove("active");
+        screenDetail.classList.remove("active");
+        target.classList.add("active");
+      }
+
+      function formatNum(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      }
+
+      function formatEur(n) {
+        return formatNum(n) + " €";
+      }
+
+      function renderAmount() {
+        const val = parseInt(digitsStr || "0", 10);
+        amountDisplay.textContent = formatNum(val);
+      }
+
+      function formatNowDate() {
+        const d = new Date();
+        return d.toLocaleDateString("fr-FR") + " à " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+      }
+
+      function getMethodBadgeHtml(method) {
+        if (method === "PayPal") {
+          return '<span class="method-pill paypal">PayPal</span>';
+        }
+        if (method === "CB") {
+          return '<span class="method-pill cb">CB</span>';
+        }
+        return '<span class="method-pill apple-pay"> Pay</span>';
+      }
+
+      function playFallbackChime(isError) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          const notes = isError ? [493.88, 329.63] : [1046.5, 1318.5, 1567.98];
+          notes.forEach(function (freq, i) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = isError ? "triangle" : "sine";
+            osc.frequency.value = freq;
+            const t = ctx.currentTime + i * (isError ? 0.14 : 0.08);
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.exponentialRampToValueAtTime(isError ? 0.2 : 0.16, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + (isError ? 0.28 : 0.34));
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + (isError ? 0.3 : 0.35));
+          });
+        } catch (e) {}
+      }
+
+      function playFailSound() {
+        try {
+          if (applePayFailedAudio && applePayFailedAudio.currentSrc) {
+            applePayFailedAudio.currentTime = 0;
+            const p = applePayFailedAudio.play();
+            if (p && typeof p.catch === "function") {
+              p.catch(function () { playFallbackChime(true); });
+            }
+          } else {
+            playFallbackChime(true);
+          }
+        } catch (e) {
+          playFallbackChime(true);
         }
       }
-      requestAnimationFrame(frame);
-    }
 
-    // Ouvrir le pavé numérique uniquement au clic sur le montant
-    amountPanel.addEventListener("click", () => {
-      keypadDrawer.classList.add("open");
-      amountPanel.classList.add("editing");
-    });
-
-    document.getElementById("closeKeypadBtn").addEventListener("click", () => {
-      keypadDrawer.classList.remove("open");
-      amountPanel.classList.remove("editing");
-    });
-
-    document.querySelectorAll("[data-digit]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const d = btn.dataset.digit;
-        if (digitsStr === "0") {
-          digitsStr = d;
-        } else {
-          digitsStr += d;
+      function playSuccessSound() {
+        try {
+          if (applePayAudio && applePayAudio.currentSrc) {
+            applePayAudio.currentTime = 0;
+            const p = applePayAudio.play();
+            if (p && typeof p.catch === "function") {
+              p.catch(function () { playFallbackChime(false); });
+            }
+          } else {
+            playFallbackChime(false);
+          }
+        } catch (e) {
+          playFallbackChime(false);
         }
+      }
+
+      function triggerSoftVibration() {
+        vibrateGroup.classList.remove("soft-vibrate");
+        void vibrateGroup.offsetWidth;
+        vibrateGroup.classList.add("soft-vibrate");
+        try {
+          if (navigator.vibrate) {
+            navigator.vibrate(45);
+          }
+        } catch (e) {}
+      }
+
+      function animateBalance(fromVal, toVal, duration, mode) {
+        balanceCard.classList.remove("glow-gain", "glow-refund");
+        balanceCard.classList.add(mode === "refund" ? "glow-refund" : "glow-gain");
+
+        const start = performance.now();
+        function frame(now) {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const val = fromVal + (toVal - fromVal) * eased;
+          balanceDisplay.textContent = formatEur(val);
+          if (p < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            balanceDisplay.textContent = formatEur(toVal);
+            setTimeout(function () {
+              balanceCard.classList.remove("glow-gain", "glow-refund");
+            }, 450);
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      function renderTransfersStack() {
+        transfersStack.innerHTML = "";
+        transfers.forEach(function (item) {
+          const banner = document.createElement("div");
+          banner.className = "tx-banner";
+          banner.setAttribute("data-id", item.id);
+
+          const isRefund = item.type === "refund";
+          const amountClass = isRefund ? "tx-minus" : "tx-plus";
+          const sign = isRefund ? "- " : "+ ";
+          const titleText = isRefund ? "Remboursement (" + item.sender + ")" : "Transfert réussi (" + item.sender + ")";
+
+          banner.innerHTML =
+            '<div class="tx-banner-top">' +
+              '<div class="tx-banner-left">' +
+                '<div class="tx-bank-thumb">' +
+                  '<img src="' + item.bankImg + '" alt="' + item.bankName + '" onerror="this.style.display=\'none\'; this.parentNode.textContent=\'' + item.bankCode + '\';" />' +
+                '</div>' +
+                '<div>' +
+                  '<div class="tx-title">' + titleText + '</div>' +
+                  '<div class="tx-sub">' + getMethodBadgeHtml(item.method) + '<span>' + item.bankName + ' • ' + item.date + '</span></div>' +
+                '</div>' +
+              '</div>' +
+              '<span class="' + amountClass + '">' + sign + formatEur(item.amount) + '</span>' +
+            '</div>' +
+            '<div class="tx-sub">IBAN : ' + item.iban + '</div>';
+
+          banner.addEventListener("click", function () {
+            openTransferDetail(item.id);
+          });
+
+          transfersStack.appendChild(banner);
+        });
+      }
+
+      function openTransferDetail(id) {
+        const item = transfers.find(function (t) { return t.id === id; });
+        if (!item) return;
+        selectedTransferId = item.id;
+
+        const isRefund = item.type === "refund";
+        document.getElementById("detailStatus").textContent = isRefund ? "Annulé / Remboursé" : "Transfert réussi";
+        document.getElementById("detailAmount").textContent = (isRefund ? "- " : "+ ") + formatEur(item.amount);
+        document.getElementById("detailSender").textContent = item.sender;
+        document.getElementById("detailBank").textContent = item.bankName;
+        document.getElementById("detailMethod").innerHTML = getMethodBadgeHtml(item.method);
+        document.getElementById("detailIban").textContent = item.iban;
+        document.getElementById("detailRef").textContent = item.ref;
+        document.getElementById("detailDate").textContent = item.date;
+
+        const cancelBtn = document.getElementById("cancelTransferBtn");
+        cancelBtn.style.display = isRefund ? "none" : "flex";
+
+        showScreen(screenDetail);
+      }
+
+      // Gag anti-fraude au double-clic sur le sous-titre
+      bankSub.addEventListener("dblclick", function () {
+        if (isBusy) return;
+        isBusy = true;
+        payOverlay.classList.remove("full-red", "error-shown");
+        payOverlay.classList.add("show", "fraud-mode");
+        playFailSound();
+
+        setTimeout(function () {
+          payOverlay.classList.remove("show", "fraud-mode");
+          isBusy = false;
+        }, 2100);
+      });
+
+      amountCard.addEventListener("click", function () {
+        keypadBox.classList.add("open");
+        amountCard.classList.add("editing");
+      });
+
+      document.getElementById("closeKeypadBtn").addEventListener("click", function () {
+        keypadBox.classList.remove("open");
+        amountCard.classList.remove("editing");
+      });
+
+      document.querySelectorAll("[data-digit]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const d = btn.getAttribute("data-digit");
+          if (digitsStr === "0") {
+            digitsStr = d;
+          } else {
+            digitsStr += d;
+          }
+          renderAmount();
+        });
+      });
+
+      document.getElementById("clearBtn").addEventListener("click", function () {
+        digitsStr = "0";
         renderAmount();
       });
-    });
 
-    document.getElementById("clearBtn").addEventListener("click", () => {
-      digitsStr = "0";
+      document.getElementById("backBtn").addEventListener("click", function () {
+        digitsStr = digitsStr.length > 1 ? digitsStr.slice(0, -1) : "0";
+        renderAmount();
+      });
+
+      document.querySelectorAll(".method-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".method-btn").forEach(function (b) {
+            b.classList.remove("selected");
+          });
+          btn.classList.add("selected");
+          selectedMethod = btn.getAttribute("data-method");
+        });
+      });
+
+      document.getElementById("confirmBtn").addEventListener("click", function () {
+        if (isBusy) return;
+        const amount = Math.max(1, parseInt(digitsStr || "0", 10));
+        isBusy = true;
+
+        keypadBox.classList.remove("open");
+        amountCard.classList.remove("editing");
+
+        if (selectedMethod === "CB") {
+          payOverlay.classList.remove("full-red", "error-shown", "fraud-mode");
+          ringCircle.classList.remove("done");
+          checkmark.classList.remove("show");
+          payOverlay.classList.add("show");
+
+          setTimeout(function () {
+            payOverlay.classList.add("full-red", "error-shown");
+            playFailSound();
+            triggerSoftVibration();
+          }, 1150);
+
+          setTimeout(function () {
+            payOverlay.classList.remove("show", "full-red", "error-shown");
+            vibrateGroup.classList.remove("soft-vibrate");
+            showScreen(screenTransfer);
+            isBusy = false;
+          }, 2750);
+          return;
+        }
+
+        payOverlay.classList.remove("full-red", "error-shown", "fraud-mode");
+        ringCircle.classList.remove("done");
+        checkmark.classList.remove("show");
+        payOverlay.classList.add("show");
+        playSuccessSound();
+
+        setTimeout(function () {
+          ringCircle.classList.add("done");
+          checkmark.classList.add("show");
+        }, 650);
+
+        setTimeout(function () {
+          const prevBalance = currentBalance;
+          currentBalance += amount;
+
+          const newItem = {
+            id: "tx_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+            type: "incoming",
+            amount: amount,
+            sender: senderName,
+            bankName: currentBank.name,
+            bankImg: currentBank.img,
+            bankCode: currentBank.code,
+            method: selectedMethod,
+            iban: FAKE_IBAN,
+            ref: "VIR-" + Math.floor(100000 + Math.random() * 900000),
+            date: formatNowDate()
+          };
+
+          transfers.unshift(newItem);
+          renderTransfersStack();
+
+          payOverlay.classList.remove("show");
+          showScreen(screenAccount);
+
+          deltaDisplay.className = "received-badge";
+          deltaDisplay.textContent = "+ " + formatEur(amount) + " reçu";
+          balanceDisplay.textContent = formatEur(prevBalance);
+          animateBalance(prevBalance, currentBalance, 1150, "gain");
+          isBusy = false;
+        }, 1400);
+      });
+
+      document.getElementById("cancelTransferBtn").addEventListener("click", function () {
+        if (isBusy || !selectedTransferId) return;
+        const original = transfers.find(function (t) { return t.id === selectedTransferId; });
+        if (!original || original.type === "refund") return;
+
+        isBusy = true;
+        payOverlay.classList.remove("full-red", "error-shown", "fraud-mode");
+        ringCircle.classList.remove("done");
+        checkmark.classList.remove("show");
+        payOverlay.classList.add("show");
+        playSuccessSound();
+
+        setTimeout(function () {
+          ringCircle.classList.add("done");
+          checkmark.classList.add("show");
+        }, 650);
+
+        setTimeout(function () {
+          const prevBalance = currentBalance;
+          currentBalance = Math.max(0, currentBalance - original.amount);
+          original.type = "refund";
+
+          const refundBanner = {
+            id: "ref_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+            type: "refund",
+            amount: original.amount,
+            sender: original.sender,
+            bankName: original.bankName,
+            bankImg: original.bankImg,
+            bankCode: original.bankCode,
+            method: original.method,
+            iban: SENDER_IBAN,
+            ref: "RMB-" + original.ref,
+            date: formatNowDate()
+          };
+
+          transfers.unshift(refundBanner);
+          renderTransfersStack();
+
+          payOverlay.classList.remove("show");
+          showScreen(screenAccount);
+
+          deltaDisplay.className = "received-badge refunded";
+          deltaDisplay.textContent = "- " + formatEur(original.amount) + " remboursé";
+          balanceDisplay.textContent = formatEur(prevBalance);
+          animateBalance(prevBalance, currentBalance, 1150, "refund");
+          isBusy = false;
+        }, 1400);
+      });
+
+      document.getElementById("backToAccountBtn").addEventListener("click", function () {
+        showScreen(screenAccount);
+      });
+
+      document.getElementById("newTransferBtn").addEventListener("click", function () {
+        showScreen(screenTransfer);
+      });
+
+      document.getElementById("gearBtn").addEventListener("click", function () {
+        senderInput.value = senderName;
+        bankModal.classList.add("show");
+      });
+
+      senderInput.addEventListener("input", function () {
+        const cleaned = senderInput.value.trim();
+        senderName = cleaned || "Émetteur externe";
+      });
+
+      bankModal.addEventListener("click", function (e) {
+        if (e.target === bankModal) {
+          bankModal.classList.remove("show");
+        }
+      });
+
+      document.querySelectorAll(".bank-option").forEach(function (opt) {
+        opt.addEventListener("click", function () {
+          currentBank = {
+            name: opt.getAttribute("data-bank"),
+            theme: opt.getAttribute("data-theme"),
+            img: opt.getAttribute("data-img"),
+            code: opt.getAttribute("data-code"),
+            color: opt.getAttribute("data-color")
+          };
+
+          topbar.className = "topbar " + currentBank.theme;
+          bankNameEl.textContent = currentBank.name;
+          accountBankSub.textContent = "Compte Courant • " + currentBank.name;
+          document.documentElement.style.setProperty("--primary", currentBank.color);
+
+          bankFallbackCode.textContent = currentBank.code;
+          bankFallbackCode.style.display = "none";
+          bankHeaderImg.style.display = "block";
+          bankHeaderImg.alt = currentBank.name;
+          bankHeaderImg.src = currentBank.img;
+
+          bankModal.classList.remove("show");
+        });
+      });
+
       renderAmount();
-    });
-
-    document.getElementById("backBtn").addEventListener("click", () => {
-      digitsStr = digitsStr.length > 1 ? digitsStr.slice(0, -1) : "0";
-      renderAmount();
-    });
-
-    document.
+    })();
+  </script>
+</body>
+</html>
