@@ -244,31 +244,6 @@
       margin-left: 8px;
     }
 
-    /* Amélioration 1 : préréglages rapides */
-    .presets-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .preset-btn {
-      padding: 8px 6px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .preset-btn:active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-    }
-
     .methods-grid {
       display: grid;
       grid-template-columns: 1.35fr 1fr 1fr;
@@ -628,7 +603,7 @@
       word-break: break-word;
     }
 
-    /* Overlay validation / refus noir / gag anti-fraude PayPal */
+    /* Overlay validation / refus CB noir / gag anti-fraude PayPal */
     .overlay-pay {
       position: fixed;
       inset: 0;
@@ -648,12 +623,11 @@
       display: flex;
     }
 
-    /* Refus de paiement : fond noir avec uniquement la croix rouge et texte rouge */
+    /* Refus CB : fond noir, recherche/chargement puis croix rouge dans un rond + texte rouge */
     .overlay-pay.refusal-black {
       background: #050608;
     }
 
-    .overlay-pay.refusal-black .ring-circle,
     .overlay-pay.refusal-black .checkmark,
     .overlay-pay.refusal-black .big-validate-text,
     .overlay-pay.refusal-black .fraud-panel {
@@ -671,15 +645,26 @@
       display: flex;
     }
 
+    .refusal-circle-box {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 4px solid #ef4444;
+      background: rgba(220, 38, 38, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .refusal-cross {
-      font-size: 72px;
+      font-size: 54px;
       font-weight: 900;
       color: #ef4444;
       line-height: 1;
     }
 
     .refusal-title-red {
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 900;
       color: #ef4444;
       letter-spacing: 1px;
@@ -694,7 +679,7 @@
       text-transform: uppercase;
     }
 
-    /* Gag anti-fraude PayPal : triangle rouge rayé noir + roue qui tourne */
+    /* Gag PayPal : triangle rouge rayé noir + roue qui tourne + son d'alerte */
     .fraud-panel {
       display: none;
       flex-direction: column;
@@ -727,7 +712,6 @@
       align-items: flex-end;
       justify-content: center;
       padding-bottom: 12px;
-      position: relative;
     }
 
     .triangle-bang {
@@ -865,20 +849,25 @@
       outline: none;
     }
 
-    .sound-toggle-btn {
-      width: 100%;
-      padding: 11px 14px;
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: #f8fafc;
-      color: var(--text);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
-      cursor: pointer;
       margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
     }
 
     .bank-option {
@@ -940,13 +929,6 @@
             <span class="amount-number" id="amountDisplay">1 000</span>
             <span class="amount-currency">€</span>
           </div>
-        </div>
-
-        <div class="presets-row">
-          <button type="button" class="preset-btn" data-preset="100">100 €</button>
-          <button type="button" class="preset-btn" data-preset="500">500 €</button>
-          <button type="button" class="preset-btn" data-preset="1000">1 000 €</button>
-          <button type="button" class="preset-btn" data-preset="5000">5 000 €</button>
         </div>
 
         <div class="methods-grid">
@@ -1064,7 +1046,7 @@
       </div>
     </div>
 
-    <!-- OVERLAY VALIDATION / REFUS NOIR / GAG ANTI-FRAUDE PAYPAL -->
+    <!-- OVERLAY VALIDATION / REFUS CB NOIR / GAG ANTI-FRAUDE PAYPAL -->
     <div class="overlay-pay" id="payOverlay">
       <div class="vibrate-group" id="vibrateGroup">
         <div class="ring-wrap">
@@ -1074,10 +1056,15 @@
         <div class="big-validate-text">VALIDER</div>
       </div>
 
-      <!-- Refus CB : fond noir avec uniquement la croix rouge et le texte rouge -->
+      <!-- Refus CB : recherche/chargement puis croix rouge dans un rond + texte rouge sur fond noir -->
       <div class="refusal-only" id="refusalOnly">
         <div class="refusal-title-red">FOND INSUFFISANT</div>
-        <div class="refusal-cross">✕</div>
+        <div class="ring-wrap" id="refusalLoaderWrap">
+          <div class="ring-circle" id="refusalRing"></div>
+          <div class="refusal-circle-box" id="refusalResultCircle" style="display:none;">
+            <span class="refusal-cross">✕</span>
+          </div>
+        </div>
         <div class="refusal-sub-red">ERREUR</div>
       </div>
 
@@ -1097,10 +1084,10 @@
         <div class="card-kicker">Nom de l'émetteur</div>
         <input type="text" id="senderInput" class="sender-input" value="Émetteur externe" maxlength="40" />
 
-        <button type="button" class="sound-toggle-btn" id="soundToggleBtn">
-          <span>Sons d'alerte & validation</span>
-          <span id="soundStatusText">Activés</span>
-        </button>
+        <label class="checkbox-row" for="soundCheckbox">
+          <input type="checkbox" id="soundCheckbox" checked />
+          <span>Son d'alerte actif</span>
+        </label>
 
         <div class="card-kicker" style="margin-bottom:10px;">Choisir la banque</div>
 
@@ -1172,7 +1159,7 @@
       let digitsStr = "1000";
       let selectedMethod = "Apple Pay";
       let senderName = "Émetteur externe";
-      let soundEnabled = true;
+      let alertSoundActive = true;
       let currentBank = {
         name: "Crédit Agricole",
         theme: "bank-ca",
@@ -1198,13 +1185,14 @@
       const transfersStack = document.getElementById("transfersStack");
       const payOverlay = document.getElementById("payOverlay");
       const refusalOnly = document.getElementById("refusalOnly");
+      const refusalRing = document.getElementById("refusalRing");
+      const refusalResultCircle = document.getElementById("refusalResultCircle");
       const fraudPanel = document.getElementById("fraudPanel");
       const ringCircle = document.getElementById("ringCircle");
       const checkmark = document.getElementById("checkmark");
       const bankModal = document.getElementById("bankModal");
       const senderInput = document.getElementById("senderInput");
-      const soundToggleBtn = document.getElementById("soundToggleBtn");
-      const soundStatusText = document.getElementById("soundStatusText");
+      const soundCheckbox = document.getElementById("soundCheckbox");
       const bankNameEl = document.getElementById("bankName");
       const bankHeaderImg = document.getElementById("bankHeaderImg");
       const bankFallbackCode = document.getElementById("bankFallbackCode");
@@ -1248,7 +1236,7 @@
       }
 
       function playFallbackChime(mode) {
-        if (!soundEnabled) return;
+        if (!alertSoundActive) return;
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           const ctx = new AudioCtx();
@@ -1292,7 +1280,7 @@
       }
 
       function playFailSound() {
-        if (!soundEnabled) return;
+        if (!alertSoundActive) return;
         try {
           if (applePayFailedAudio && applePayFailedAudio.currentSrc) {
             applePayFailedAudio.currentTime = 0;
@@ -1313,7 +1301,7 @@
       }
 
       function playSuccessSound() {
-        if (!soundEnabled) return;
+        if (!alertSoundActive) return;
         try {
           if (applePayAudio && applePayAudio.currentSrc) {
             applePayAudio.currentTime = 0;
@@ -1440,14 +1428,6 @@
         renderTransfersStack();
       });
 
-      // Préréglages rapides
-      document.querySelectorAll("[data-preset]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          digitsStr = btn.getAttribute("data-preset");
-          renderAmount();
-        });
-      });
-
       amountCard.addEventListener("click", function () {
         keypadBox.classList.add("open");
         amountCard.classList.add("editing");
@@ -1498,7 +1478,7 @@
         keypadBox.classList.remove("open");
         amountCard.classList.remove("editing");
 
-        // Gag anti-fraude déclenché sur PayPal : triangle rouge rayé noir + roue + son d'alerte
+        // Gag anti-fraude sur PayPal : triangle rouge rayé noir + roue + son d'alerte
         if (selectedMethod === "PayPal") {
           payOverlay.classList.remove("refusal-black");
           payOverlay.classList.add("show", "fraud-paypal");
@@ -1514,13 +1494,16 @@
           return;
         }
 
-        // Refus CB : fond noir avec uniquement la croix rouge et le texte rouge
+        // Refus CB : fond noir + recherche/chargement + croix rouge dans un rond + texte rouge
         if (selectedMethod === "CB") {
-          payOverlay.classList.remove("fraud-paypal", "refusal-black");
-          payOverlay.classList.add("show");
+          refusalRing.style.display = "block";
+          refusalResultCircle.style.display = "none";
+          payOverlay.classList.remove("fraud-paypal");
+          payOverlay.classList.add("show", "refusal-black");
 
           setTimeout(function () {
-            payOverlay.classList.add("refusal-black");
+            refusalRing.style.display = "none";
+            refusalResultCircle.style.display = "flex";
             playFailSound();
             triggerSoftVibration(refusalOnly);
           }, 1150);
@@ -1528,6 +1511,8 @@
           setTimeout(function () {
             payOverlay.classList.remove("show", "refusal-black");
             refusalOnly.classList.remove("soft-vibrate");
+            refusalRing.style.display = "block";
+            refusalResultCircle.style.display = "none";
             showScreen(screenTransfer);
             isBusy = false;
           }, 2750);
@@ -1608,83 +1593,4 @@
             bankName: original.bankName,
             bankImg: original.bankImg,
             bankCode: original.bankCode,
-            method: original.method,
-            iban: SENDER_IBAN,
-            ref: "RMB-" + original.ref,
-            date: formatNowDate()
-          };
-
-          transfers.unshift(refundBanner);
-          renderTransfersStack();
-
-          payOverlay.classList.remove("show");
-          showScreen(screenAccount);
-
-          deltaDisplay.className = "received-badge refunded";
-          deltaDisplay.textContent = "- " + formatEur(original.amount) + " remboursé";
-          balanceDisplay.textContent = formatEur(prevBalance);
-          animateBalance(prevBalance, currentBalance, 1150, "refund");
-          isBusy = false;
-        }, 1400);
-      });
-
-      document.getElementById("backToAccountBtn").addEventListener("click", function () {
-        showScreen(screenAccount);
-      });
-
-      document.getElementById("newTransferBtn").addEventListener("click", function () {
-        showScreen(screenTransfer);
-      });
-
-      document.getElementById("gearBtn").addEventListener("click", function () {
-        senderInput.value = senderName;
-        bankModal.classList.add("show");
-      });
-
-      senderInput.addEventListener("input", function () {
-        const cleaned = senderInput.value.trim();
-        senderName = cleaned || "Émetteur externe";
-      });
-
-      soundToggleBtn.addEventListener("click", function () {
-        soundEnabled = !soundEnabled;
-        soundStatusText.textContent = soundEnabled ? "Activés" : "Coupés";
-      });
-
-      bankModal.addEventListener("click", function (e) {
-        if (e.target === bankModal) {
-          bankModal.classList.remove("show");
-        }
-      });
-
-      document.querySelectorAll(".bank-option").forEach(function (opt) {
-        opt.addEventListener("click", function () {
-          currentBank = {
-            name: opt.getAttribute("data-bank"),
-            theme: opt.getAttribute("data-theme"),
-            img: opt.getAttribute("data-img"),
-            code: opt.getAttribute("data-code"),
-            color: opt.getAttribute("data-color")
-          };
-
-          topbar.className = "topbar " + currentBank.theme;
-          bankNameEl.textContent = currentBank.name;
-          accountBankSub.textContent = "Compte Courant • " + currentBank.name;
-          document.documentElement.style.setProperty("--primary", currentBank.color);
-
-          bankFallbackCode.textContent = currentBank.code;
-          bankFallbackCode.style.display = "none";
-          bankHeaderImg.style.display = "block";
-          bankHeaderImg.alt = currentBank.name;
-          bankHeaderImg.src = currentBank.img;
-
-          bankModal.classList.remove("show");
-        });
-      });
-
-      renderAmount();
-      renderTransfersStack();
-    })();
-  </script>
-</body>
-</html>
+            method:
