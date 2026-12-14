@@ -5,18 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FAK€ TRANSF$RT</title>
 
-  <!-- Intégration pour le raccourci iPhone (Apple Touch Icon) -->
   <link rel="apple-touch-icon" href="id-0544-6-image.jpg" />
   <link rel="apple-touch-icon" sizes="180x180" href="id-0544-6-image.jpg" />
   <link rel="icon" type="image/jpeg" href="id-0544-6-image.jpg" />
 
-  <!-- Configuration de l'application plein écran iOS -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="FAK€ TRANSF$RT" />
-
-  <!-- Manifest PWA -->
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22FAK%E2%82%AC%20TRANSF%24RT%22%2C%22short_name%22%3A%22FAK%E2%82%AC%20TRANSF%24RT%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f3f5f7%22%2C%22theme_color%22%3A%22%23007a5e%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22id-0544-6-image.jpg%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fjpeg%22%7D%5D%7D" />
 
   <style>
     :root {
@@ -598,89 +593,6 @@
       word-break: break-word;
     }
 
-    .faceid-screen {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(8px);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 200;
-      color: #ffffff;
-      text-align: center;
-      padding: 24px;
-    }
-
-    .faceid-screen.show {
-      display: flex;
-    }
-
-    .faceid-card {
-      background: rgba(30, 41, 59, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 26px;
-      padding: 28px 26px;
-      width: 100%;
-      max-width: 290px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-    }
-
-    .faceid-box {
-      width: 78px;
-      height: 78px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .faceid-corner {
-      position: absolute;
-      width: 20px;
-      height: 20px;
-      border-color: #38bdf8;
-      border-style: solid;
-      transition: border-color 0.25s ease, transform 0.25s ease;
-    }
-
-    .faceid-screen.verified .faceid-corner {
-      border-color: #34d399;
-    }
-
-    .c-tl { top: 0; left: 0; border-width: 3px 0 0 3px; border-top-left-radius: 10px; }
-    .c-tr { top: 0; right: 0; border-width: 3px 3px 0 0; border-top-right-radius: 10px; }
-    .c-bl { bottom: 0; left: 0; border-width: 0 0 3px 3px; border-bottom-left-radius: 10px; }
-    .c-br { bottom: 0; right: 0; border-width: 0 3px 3px 0; border-bottom-right-radius: 10px; }
-
-    .faceid-svg {
-      width: 48px;
-      height: 48px;
-      color: #38bdf8;
-      transition: color 0.25s ease, transform 0.25s ease;
-    }
-
-    .faceid-screen.verified .faceid-svg {
-      color: #34d399;
-      transform: scale(1.06);
-    }
-
-    .faceid-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-    }
-
-    .faceid-sub {
-      font-size: 12px;
-      color: #cbd5e1;
-    }
-
     .overlay-pay {
       position: fixed;
       inset: 0;
@@ -1016,27 +928,1019 @@
   </style>
 </head>
 <body>
-  <div class="faceid-screen" id="faceidScreen" title="Toucher pour continuer">
-    <div class="faceid-card">
-      <div class="faceid-box">
-        <span class="faceid-corner c-tl"></span>
-        <span class="faceid-corner c-tr"></span>
-        <span class="faceid-corner c-bl"></span>
-        <span class="faceid-corner c-br"></span>
-        <svg class="faceid-svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M16 14v4" />
-          <path d="M32 14v4" />
-          <path d="M24 14v11h-3" />
-          <path d="M16 32c2.2 2.6 5 3.8 8 3.8s5.8-1.2 8-3.8" />
-        </svg>
-      </div>
-      <div class="faceid-title" id="faceidTitle">Face ID</div>
-      <div class="faceid-sub" id="faceidSub">Reconnaissance en cours...</div>
-    </div>
-  </div>
-
   <div class="app-full" id="appRoot">
     <div class="topbar bank-ca" id="topbar">
       <div class="bank-brand">
         <div class="bank-logo-box">
-          <img id="bankHeaderImg" src
+          <img id="bankHeaderImg" src="logo-ca.png" alt="Crédit Agricole" />
+          <span id="bankFallbackCode" class="bank-fallback-code" style="display:none;">CA</span>
+        </div>
+        <div>
+          <div class="bank-title" id="bankName">Crédit Agricole</div>
+          <div class="bank-sub" id="bankSub">Compte Courant • Virement instantané</div>
+        </div>
+      </div>
+      <button type="button" class="gear-btn" data-action="open-settings" aria-label="Paramètres">⚙</button>
+    </div>
+
+    <div class="screen active" id="screenAccount">
+      <div>
+        <div class="bank-card" id="balanceCard">
+          <div class="card-kicker">Titulaire du compte</div>
+          <div class="holder-name" id="accountHolderName">Chris Henri</div>
+          <div class="holder-sub" id="accountBankSub">Compte Courant • Crédit Agricole</div>
+          <div class="iban-toggle-line" id="accountIbanDisplay" data-action="toggle-iban-mask">IBAN : FR76 **** **** **** **** **** 189</div>
+          <div class="balance-amount" id="balanceDisplay">9 034 €</div>
+          <span class="received-badge" id="deltaDisplay">Solde de base 9 034 €</span>
+        </div>
+
+        <div class="history-header-row">
+          <span class="card-kicker" id="historyCountLabel" style="margin:0;">Historique (0)</span>
+          <button type="button" class="reset-history-link" data-action="reset-history">Effacer l'historique</button>
+        </div>
+        <div class="transfers-stack" id="transfersStack"></div>
+      </div>
+
+      <button type="button" class="primary-btn" data-action="new-transfer">Effectuer un virement</button>
+    </div>
+
+    <div class="screen" id="screenTransfer">
+      <div>
+        <button type="button" class="top-return-btn" data-action="back-account">← Retour au compte</button>
+
+        <div class="bank-card">
+          <div class="card-kicker">Bénéficiaire</div>
+          <div class="holder-name" id="transferHolderName">Chris Henri</div>
+          <div class="holder-sub" id="transferIbanSub">FR76 **** **** **** **** **** 189</div>
+        </div>
+
+        <div class="bank-card amount-card" id="amountCard" data-action="toggle-keypad">
+          <div class="card-kicker">Montant du virement</div>
+          <div class="amount-input-line">
+            <span class="amount-number" id="amountDisplay">1 000</span>
+            <span class="amount-currency" id="transferCurrencySymbol">€</span>
+          </div>
+        </div>
+
+        <div class="methods-grid">
+          <button type="button" class="method-btn" data-action="select-method" data-method="CB">
+            <span class="cb-logo-wrap">
+              <img src="logo-cb-visa-mc.png" alt="CB Visa Mastercard" />
+              <span class="cb-fallback" style="display:none;align-items:center;gap:5px;">
+                <span style="background:linear-gradient(180deg,#004c97,#008a4b);color:#fff;font-weight:900;font-size:13px;padding:4px 7px;border-radius:5px;">CB</span>
+                <span style="color:#1a1f71;font-weight:900;font-style:italic;font-size:13px;">VISA</span>
+                <span style="display:inline-flex;align-items:center;">
+                  <span style="width:12px;height:12px;border-radius:50%;background:#eb001b;display:inline-block;"></span>
+                  <span style="width:12px;height:12px;border-radius:50%;background:#f79e1b;display:inline-block;margin-left:-5px;"></span>
+                </span>
+              </span>
+            </span>
+          </button>
+
+          <button type="button" class="method-btn" data-action="select-method" data-method="PayPal">
+            <span class="logo-paypal">Pay<span>Pal</span></span>
+          </button>
+
+          <button type="button" class="method-btn selected" data-action="select-method" data-method="Apple Pay">
+            <span class="logo-applepay"> Pay</span>
+          </button>
+        </div>
+
+        <div class="keypad-box" id="keypadBox">
+          <div class="keypad-grid">
+            <button type="button" class="k-btn" data-action="digit" data-digit="1">1</button>
+            <button type="button" class="k-btn" data-action="digit" data-digit="2">2</button>
+            <button type="button" class="k-btn" data-action="digit" data-digit="3">3</button>
+            <button type="button" class="k-btn" data-action="digit" data-digit="4">4</button>
+            <button type="button" class="k-btn" data-action="digit" data-digit="5">5</button>
+            <button type="button" class="k-btn" data-action="digit" data-digit="6">6</button>
+            <button type="button" class="k-btn" data-action="digit" data-digit="7">7</button>
+            <button type="button" class="k-btn" data-action="digit" data-digit="8">8</button>
+            <button type="button" class="k-btn" data-action="digit" data-digit="9">9</button>
+            <button type="button" class="k-btn" data-action="clear">C</button>
+            <button type="button" class="k-btn" data-action="digit" data-digit="0">0</button>
+            <button type="button" class="k-btn" data-action="back">⌫</button>
+          </div>
+          <button type="button" class="k-close" data-action="close-keypad">OK</button>
+        </div>
+      </div>
+
+      <button type="button" class="primary-btn" data-action="confirm">Valider</button>
+    </div>
+
+    <div class="screen" id="screenDetail">
+      <div>
+        <div class="bank-card">
+          <div class="card-kicker">Informations du transfert</div>
+          <div class="detail-line">
+            <span class="detail-label">Statut</span>
+            <span class="detail-val" id="detailStatus">Transfert réussi</span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">Montant</span>
+            <span class="detail-val" id="detailAmount">1 000 €</span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">Émetteur</span>
+            <span class="detail-val" id="detailSender">Émetteur externe</span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">Bénéficiaire</span>
+            <span class="detail-val" id="detailBeneficiary">Chris Henri</span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">Banque</span>
+            <span class="detail-val" id="detailBank">Crédit Agricole</span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">Moyen</span>
+            <span class="detail-val" id="detailMethod"></span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">IBAN</span>
+            <span class="detail-val" id="detailIban" data-action="copy-iban" style="cursor:pointer;text-decoration:underline;">FR76 3000 6000 0112 3456 7890 189</span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">Référence</span>
+            <span class="detail-val" id="detailRef">VIR-9034-01</span>
+          </div>
+          <div class="detail-line">
+            <span class="detail-label">Date</span>
+            <span class="detail-val" id="detailDate">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button type="button" class="danger-btn" id="cancelTransferBtn" data-action="cancel-transfer">ANNULER le transfert</button>
+        <button type="button" class="secondary-btn" data-action="back-account">Retour au compte</button>
+      </div>
+    </div>
+
+    <div class="overlay-pay" id="payOverlay" data-mode="validate">
+      <div class="vibrate-group" id="vibrateGroup">
+        <div class="ring-wrap">
+          <div class="ring-circle" id="ringCircle"></div>
+          <div class="checkmark" id="checkmark">✓</div>
+        </div>
+        <div class="big-validate-text">VALIDER</div>
+      </div>
+
+      <div class="refusal-only" id="refusalOnly">
+        <div class="refusal-search-ring" id="refusalSearchRing"></div>
+        <div class="refusal-details-box" id="refusalDetailsBox">
+          <div class="refusal-title-red">FOND INSUFFISANT</div>
+          <div class="refusal-circle-box">
+            <span class="refusal-cross">✕</span>
+          </div>
+          <div class="refusal-sub-red">ERREUR</div>
+        </div>
+      </div>
+
+      <div class="fraud-panel" id="fraudPanel">
+        <div class="striped-triangle">
+          <span class="triangle-bang">!</span>
+        </div>
+        <div class="spinning-wheel">⚙</div>
+        <div class="fraud-heading">ALERTE ANTI-FRAUDE</div>
+        <div class="fraud-desc">Paiement PayPal suspendu par sécurité automatique.</div>
+      </div>
+    </div>
+
+    <div class="modal-bank" id="bankModal" data-action="close-modal-backdrop">
+      <div class="sheet">
+        <div class="sheet-header">
+          <div class="brand-mark" aria-label="FAK€ TRANSF$RT">
+            <span>FAK<span class="sym-euro">€</span></span>
+            <span>TRANSF<span class="sym-dollar">$</span>RT</span>
+          </div>
+          <button type="button" class="sheet-close-btn" data-action="close-settings" aria-label="Fermer les paramètres">✕</button>
+        </div>
+
+        <div class="card-kicker">Nom du compte</div>
+        <input type="text" id="accountHolderInput" class="field-input" value="Chris Henri" maxlength="45" />
+
+        <div class="card-kicker">Devise</div>
+        <select id="currencySelect" class="field-select">
+          <option value="€" selected>Euro (€)</option>
+          <option value="$">Dollar ($)</option>
+          <option value="£">Livre sterling (£)</option>
+        </select>
+
+        <div class="card-kicker">Montant de base du compte</div>
+        <input type="number" id="baseBalanceInput" class="field-input" value="9034" min="0" step="1" />
+
+        <div class="card-kicker">IBAN du compte</div>
+        <input type="text" id="ibanInput" class="field-input" value="FR76 3000 6000 0112 3456 7890 189" maxlength="42" />
+
+        <label class="checkbox-row" for="hideIbanCheckbox">
+          <input type="checkbox" id="hideIbanCheckbox" checked />
+          <span>Cacher l'IBAN</span>
+        </label>
+
+        <div class="card-kicker">Nom de l'émetteur</div>
+        <input type="text" id="senderInput" class="field-input" value="Émetteur externe" maxlength="40" />
+
+        <label class="checkbox-row" for="soundCheckbox">
+          <input type="checkbox" id="soundCheckbox" checked />
+          <span>Son d'alerte actif</span>
+        </label>
+
+        <div class="card-kicker" style="margin-bottom:10px;">Choisir la banque</div>
+
+        <button type="button" class="bank-option" data-action="choose-bank" data-bank="Crédit Agricole" data-theme="bank-ca" data-img="logo-ca.png" data-code="CA" data-color="#007a5e">
+          <span class="bank-option-left">
+            <img src="logo-ca.png" alt="Crédit Agricole" />
+            <span>Crédit Agricole</span>
+          </span>
+          <span>●</span>
+        </button>
+
+        <button type="button" class="bank-option" data-action="choose-bank" data-bank="BNP" data-theme="bank-bnp" data-img="logo-bnp.png" data-code="BNP" data-color="#00915a">
+          <span class="bank-option-left">
+            <img src="logo-bnp.png" alt="BNP" />
+            <span>BNP</span>
+          </span>
+          <span>●</span>
+        </button>
+
+        <button type="button" class="bank-option" data-action="choose-bank" data-bank="Revolut" data-theme="bank-revolut" data-img="logo-revolut.png" data-code="R" data-color="#0075eb">
+          <span class="bank-option-left">
+            <img src="logo-revolut.png" alt="Revolut" />
+            <span>Revolut</span>
+          </span>
+          <span>●</span>
+        </button>
+
+        <button type="button" class="bank-option" data-action="choose-bank" data-bank="HSBC" data-theme="bank-hsbc" data-img="logo-hsbc.png" data-code="HSBC" data-color="#db0011">
+          <span class="bank-option-left">
+            <img src="logo-hsbc.png" alt="HSBC" />
+            <span>HSBC</span>
+          </span>
+          <span>●</span>
+        </button>
+
+        <button type="button" class="bank-option" data-action="choose-bank" data-bank="Pennylane" data-theme="bank-pl" data-img="logo-pennylane.png" data-code="PL" data-color="#1e1b4b">
+          <span class="bank-option-left">
+            <img src="logo-pennylane.png" alt="Pennylane" />
+            <span>Pennylane</span>
+          </span>
+          <span>●</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="applePayFailedAudio" preload="none">
+    <source src="apple-pay-failed.mp3" type="audio/mpeg" />
+  </audio>
+
+  <audio id="applePayAudio" preload="none">
+    <source src="apple-pay.mp3" type="audio/mpeg" />
+    <source src="apple-pay.wav" type="audio/wav" />
+  </audio>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "fake_transfert_direct_v9";
+      const DEFAULT_HOLDER = "Chris Henri";
+      const DEFAULT_CURRENCY = "€";
+      const DEFAULT_BASE_BALANCE = 9034;
+      const DEFAULT_IBAN = "FR76 3000 6000 0112 3456 7890 189";
+      const SENDER_IBAN = "FR76 1820 6002 1098 7654 3210 044";
+
+      const state = {
+        holderName: DEFAULT_HOLDER,
+        currency: DEFAULT_CURRENCY,
+        baseBalance: DEFAULT_BASE_BALANCE,
+        balance: DEFAULT_BASE_BALANCE,
+        iban: DEFAULT_IBAN,
+        ibanHidden: true,
+        digits: "1000",
+        method: "Apple Pay",
+        sender: "Émetteur externe",
+        soundActive: true,
+        lastDeltaType: "base",
+        lastDeltaAmount: DEFAULT_BASE_BALANCE,
+        bank: {
+          name: "Crédit Agricole",
+          theme: "bank-ca",
+          img: "logo-ca.png",
+          code: "CA",
+          color: "#007a5e"
+        },
+        transfers: [],
+        selectedTransferId: null,
+        busy: false,
+        timers: []
+      };
+
+      const el = {
+        topbar: document.getElementById("topbar"),
+        bankHeaderImg: document.getElementById("bankHeaderImg"),
+        bankFallbackCode: document.getElementById("bankFallbackCode"),
+        bankName: document.getElementById("bankName"),
+        accountHolderName: document.getElementById("accountHolderName"),
+        transferHolderName: document.getElementById("transferHolderName"),
+        detailBeneficiary: document.getElementById("detailBeneficiary"),
+        accountBankSub: document.getElementById("accountBankSub"),
+        accountIbanDisplay: document.getElementById("accountIbanDisplay"),
+        transferIbanSub: document.getElementById("transferIbanSub"),
+        transferCurrencySymbol: document.getElementById("transferCurrencySymbol"),
+        screenTransfer: document.getElementById("screenTransfer"),
+        screenAccount: document.getElementById("screenAccount"),
+        screenDetail: document.getElementById("screenDetail"),
+        amountCard: document.getElementById("amountCard"),
+        amountDisplay: document.getElementById("amountDisplay"),
+        keypadBox: document.getElementById("keypadBox"),
+        balanceDisplay: document.getElementById("balanceDisplay"),
+        deltaDisplay: document.getElementById("deltaDisplay"),
+        historyCountLabel: document.getElementById("historyCountLabel"),
+        transfersStack: document.getElementById("transfersStack"),
+        payOverlay: document.getElementById("payOverlay"),
+        ringCircle: document.getElementById("ringCircle"),
+        checkmark: document.getElementById("checkmark"),
+        refusalSearchRing: document.getElementById("refusalSearchRing"),
+        refusalDetailsBox: document.getElementById("refusalDetailsBox"),
+        refusalOnly: document.getElementById("refusalOnly"),
+        fraudPanel: document.getElementById("fraudPanel"),
+        bankModal: document.getElementById("bankModal"),
+        accountHolderInput: document.getElementById("accountHolderInput"),
+        currencySelect: document.getElementById("currencySelect"),
+        baseBalanceInput: document.getElementById("baseBalanceInput"),
+        ibanInput: document.getElementById("ibanInput"),
+        hideIbanCheckbox: document.getElementById("hideIbanCheckbox"),
+        senderInput: document.getElementById("senderInput"),
+        soundCheckbox: document.getElementById("soundCheckbox"),
+        failAudio: document.getElementById("applePayFailedAudio"),
+        okAudio: document.getElementById("applePayAudio")
+      };
+
+      function savePrefs() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            holderName: state.holderName,
+            currency: state.currency,
+            baseBalance: state.baseBalance,
+            balance: state.balance,
+            iban: state.iban,
+            ibanHidden: state.ibanHidden,
+            digits: state.digits,
+            method: state.method,
+            sender: state.sender,
+            soundActive: state.soundActive,
+            lastDeltaType: state.lastDeltaType,
+            lastDeltaAmount: state.lastDeltaAmount,
+            bank: state.bank,
+            transfers: state.transfers
+          }));
+        } catch (e) {}
+      }
+
+      function loadPrefs() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const p = JSON.parse(raw);
+          if (typeof p.holderName === "string" && p.holderName.trim()) {
+            state.holderName = p.holderName.trim();
+          }
+          if (typeof p.currency === "string" && ["€", "$", "£"].includes(p.currency)) {
+            state.currency = p.currency;
+          }
+          if (typeof p.baseBalance === "number" && Number.isFinite(p.baseBalance)) {
+            state.baseBalance = Math.max(0, Math.round(p.baseBalance));
+          }
+          if (typeof p.balance === "number" && Number.isFinite(p.balance)) {
+            state.balance = Math.max(0, Math.round(p.balance));
+          } else {
+            state.balance = state.baseBalance;
+          }
+          if (typeof p.iban === "string" && p.iban.trim()) {
+            state.iban = p.iban.trim();
+          }
+          if (typeof p.ibanHidden === "boolean") {
+            state.ibanHidden = p.ibanHidden;
+          }
+          if (typeof p.digits === "string" && p.digits.trim()) {
+            state.digits = p.digits.replace(/\D/g, "") || "0";
+          }
+          if (typeof p.method === "string") {
+            state.method = p.method;
+          }
+          if (typeof p.sender === "string" && p.sender.trim()) {
+            state.sender = p.sender.trim();
+          }
+          if (typeof p.soundActive === "boolean") {
+            state.soundActive = p.soundActive;
+          }
+          if (typeof p.lastDeltaType === "string") {
+            state.lastDeltaType = p.lastDeltaType;
+          }
+          if (typeof p.lastDeltaAmount === "number" && Number.isFinite(p.lastDeltaAmount)) {
+            state.lastDeltaAmount = Math.max(0, Math.round(p.lastDeltaAmount));
+          }
+          if (p.bank && typeof p.bank.name === "string") {
+            state.bank = p.bank;
+          }
+          if (Array.isArray(p.transfers)) {
+            state.transfers = p.transfers;
+          }
+        } catch (e) {}
+      }
+
+      function clearTimers() {
+        while (state.timers.length) {
+          clearTimeout(state.timers.pop());
+        }
+      }
+
+      function wait(ms, fn) {
+        const id = setTimeout(function () {
+          try {
+            fn();
+          } catch (e) {
+            unlockAll();
+          }
+        }, ms);
+        state.timers.push(id);
+        return id;
+      }
+
+      function unlockAll() {
+        clearTimers();
+        state.busy = false;
+        el.payOverlay.classList.remove("show", "refusal-black");
+        el.ringCircle.classList.remove("done");
+        el.checkmark.classList.remove("show");
+        el.refusalSearchRing.style.display = "block";
+        el.refusalDetailsBox.classList.remove("show");
+        el.refusalOnly.classList.remove("soft-vibrate");
+        el.fraudPanel.classList.remove("soft-vibrate");
+      }
+
+      function goScreen(screenEl) {
+        el.bankModal.classList.remove("show");
+        el.screenTransfer.classList.remove("active");
+        el.screenAccount.classList.remove("active");
+        el.screenDetail.classList.remove("active");
+        screenEl.classList.add("active");
+      }
+
+      function fmtNum(n) {
+        return Math.max(0, Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      }
+
+      function fmtMoney(n) {
+        return fmtNum(n) + " " + state.currency;
+      }
+
+      function updateDeltaBadge() {
+        if (state.lastDeltaType === "received") {
+          el.deltaDisplay.className = "received-badge";
+          el.deltaDisplay.textContent = "+ " + fmtMoney(state.lastDeltaAmount) + " reçu";
+        } else if (state.lastDeltaType === "refunded") {
+          el.deltaDisplay.className = "received-badge refunded";
+          el.deltaDisplay.textContent = "- " + fmtMoney(state.lastDeltaAmount) + " remboursé";
+        } else {
+          el.deltaDisplay.className = "received-badge";
+          el.deltaDisplay.textContent = "Solde de base " + fmtMoney(state.baseBalance);
+        }
+      }
+
+      function formatIbanDisplay(ibanStr, isHidden) {
+        const raw = (ibanStr || "").trim();
+        if (!isHidden) return raw;
+
+        const compact = raw.replace(/\s+/g, "");
+        if (!compact) return "";
+        if (compact.length <= 7) {
+          return "*".repeat(compact.length);
+        }
+
+        const first4 = compact.slice(0, 4);
+        const last3 = compact.slice(-3);
+        const middleStars = "*".repeat(compact.length - 7);
+        const fullMasked = first4 + middleStars + last3;
+
+        if (/\s/.test(raw)) {
+          return fullMasked.replace(/(.{4})/g, "$1 ").trim();
+        }
+        return fullMasked;
+      }
+
+      function renderIbanViews() {
+        const formatted = formatIbanDisplay(state.iban, state.ibanHidden);
+        el.accountIbanDisplay.textContent = "IBAN : " + formatted;
+        el.transferIbanSub.textContent = formatIbanDisplay(state.iban, true);
+      }
+
+      function applyBankTheme() {
+        el.topbar.className = "topbar " + state.bank.theme;
+        el.bankName.textContent = state.bank.name;
+        el.accountBankSub.textContent = "Compte Courant • " + state.bank.name;
+        document.documentElement.style.setProperty("--primary", state.bank.color);
+        el.bankFallbackCode.textContent = state.bank.code;
+        el.bankFallbackCode.style.display = "none";
+        el.bankHeaderImg.style.display = "block";
+        el.bankHeaderImg.alt = state.bank.name;
+        el.bankHeaderImg.src = state.bank.img;
+      }
+
+      function applyAccountAndTransferView() {
+        el.accountHolderName.textContent = state.holderName;
+        el.transferHolderName.textContent = state.holderName;
+        el.detailBeneficiary.textContent = state.holderName;
+        el.transferCurrencySymbol.textContent = state.currency;
+        renderIbanViews();
+        el.balanceDisplay.textContent = fmtMoney(state.balance);
+        updateDeltaBadge();
+        el.amountDisplay.textContent = fmtNum(parseInt(state.digits || "0", 10) || 0);
+        document.querySelectorAll(".method-btn").forEach(function (b) {
+          b.classList.toggle("selected", b.getAttribute("data-method") === state.method);
+        });
+      }
+
+      function nowLabel() {
+        const d = new Date();
+        return d.toLocaleDateString("fr-FR") + " à " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+      }
+
+      function methodBadge(m) {
+        if (m === "PayPal") return '<span class="method-pill paypal">PayPal</span>';
+        if (m === "CB") return '<span class="method-pill cb">CB</span>';
+        return '<span class="method-pill apple-pay"> Pay</span>';
+      }
+
+      function tone(type) {
+        if (!state.soundActive) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          const ctx = new Ctx();
+          const seq = type === "fraud"
+            ? [[880, "sawtooth", 0], [622, "sawtooth", 0.14], [880, "sawtooth", 0.28], [622, "sawtooth", 0.42]]
+            : type === "error"
+              ? [[494, "triangle", 0], [330, "triangle", 0.14]]
+              : [[1046.5, "sine", 0], [1318.5, "sine", 0.08], [1568, "sine", 0.16]];
+
+          seq.forEach(function (item) {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = item[1];
+            osc.frequency.value = item[0];
+            const t = ctx.currentTime + item[2];
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.exponentialRampToValueAtTime(0.16, t + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.17);
+          });
+        } catch (e) {}
+      }
+
+      function playSound(kind) {
+        if (!state.soundActive) return;
+        if (kind === "fraud") {
+          tone("fraud");
+          return;
+        }
+        const audioEl = kind === "error" ? el.failAudio : el.okAudio;
+        try {
+          if (audioEl && audioEl.getAttribute("src")) {
+            audioEl.currentTime = 0;
+            const p = audioEl.play();
+            if (p && p.catch) p.catch(function () { tone(kind); });
+            return;
+          }
+        } catch (e) {}
+        tone(kind);
+      }
+
+      function vibrateSoft(node) {
+        if (!node) return;
+        node.classList.remove("soft-vibrate");
+        void node.offsetWidth;
+        node.classList.add("soft-vibrate");
+        try {
+          if (navigator.vibrate) navigator.vibrate(40);
+        } catch (e) {}
+      }
+
+      function renderStack() {
+        el.historyCountLabel.textContent = "Historique (" + state.transfers.length + ")";
+        el.transfersStack.innerHTML = "";
+
+        state.transfers.forEach(function (item) {
+          const isRefund = item.type === "refund";
+          const div = document.createElement("div");
+          div.className = "tx-banner";
+          div.setAttribute("data-action", "open-detail");
+          div.setAttribute("data-id", item.id);
+
+          div.innerHTML =
+            '<div class="tx-banner-top">' +
+              '<div class="tx-banner-left">' +
+                '<div class="tx-bank-thumb">' +
+                  '<img src="' + item.bankImg + '" alt="' + item.bankName + '" />' +
+                '</div>' +
+                '<div>' +
+                  '<div class="tx-title">' + (isRefund ? "Remboursement (" + item.sender + ")" : "Transfert réussi (" + item.sender + ")") + '</div>' +
+                  '<div class="tx-sub">' + methodBadge(item.method) + '<span>' + item.bankName + ' • ' + item.date + '</span></div>' +
+                '</div>' +
+              '</div>' +
+              '<span class="' + (isRefund ? "tx-minus" : "tx-plus") + '">' + (isRefund ? "- " : "+ ") + fmtMoney(item.amount) + '</span>' +
+            '</div>' +
+            '<div class="tx-sub">IBAN : ' + formatIbanDisplay(item.iban, state.ibanHidden) + '</div>';
+
+          const img = div.querySelector("img");
+          if (img) {
+            img.addEventListener("error", function () {
+              img.style.display = "none";
+              if (img.parentNode) img.parentNode.textContent = item.bankCode;
+            });
+          }
+
+          el.transfersStack.appendChild(div);
+        });
+      }
+
+      function showDetail(id) {
+        const item = state.transfers.find(function (t) { return t.id === id; });
+        if (!item) return;
+        state.selectedTransferId = item.id;
+
+        const isRefund = item.type === "refund";
+        document.getElementById("detailStatus").textContent = isRefund ? "Annulé / Remboursé" : "Transfert réussi";
+        document.getElementById("detailAmount").textContent = (isRefund ? "- " : "+ ") + fmtMoney(item.amount);
+        document.getElementById("detailSender").textContent = item.sender;
+        el.detailBeneficiary.textContent = state.holderName;
+        document.getElementById("detailBank").textContent = item.bankName;
+        document.getElementById("detailMethod").innerHTML = methodBadge(item.method);
+        document.getElementById("detailIban").textContent = formatIbanDisplay(item.iban, state.ibanHidden);
+        document.getElementById("detailIban").setAttribute("data-raw-iban", item.iban);
+        document.getElementById("detailRef").textContent = item.ref;
+        document.getElementById("detailDate").textContent = item.date;
+        document.getElementById("cancelTransferBtn").style.display = isRefund ? "none" : "flex";
+
+        goScreen(el.screenDetail);
+      }
+
+      function runTransfer() {
+        if (state.busy) return;
+        const amount = Math.max(1, parseInt(state.digits || "0", 10) || 1000);
+        state.busy = true;
+        el.keypadBox.classList.remove("open");
+        el.amountCard.classList.remove("editing");
+
+        if (state.method === "PayPal") {
+          el.payOverlay.setAttribute("data-mode", "fraud");
+          el.payOverlay.classList.remove("refusal-black");
+          el.payOverlay.classList.add("show");
+          playSound("fraud");
+          vibrateSoft(el.fraudPanel);
+
+          wait(2200, function () {
+            unlockAll();
+            goScreen(el.screenTransfer);
+          });
+          return;
+        }
+
+        if (state.method === "CB") {
+          el.payOverlay.setAttribute("data-mode", "refusal");
+          el.payOverlay.classList.add("show", "refusal-black");
+          el.refusalSearchRing.style.display = "block";
+          el.refusalDetailsBox.classList.remove("show");
+
+          wait(1150, function () {
+            el.refusalSearchRing.style.display = "none";
+            el.refusalDetailsBox.classList.add("show");
+            playSound("error");
+            vibrateSoft(el.refusalOnly);
+          });
+
+          wait(2750, function () {
+            unlockAll();
+            goScreen(el.screenTransfer);
+          });
+          return;
+        }
+
+        el.payOverlay.setAttribute("data-mode", "validate");
+        el.payOverlay.classList.remove("refusal-black");
+        el.ringCircle.classList.remove("done");
+        el.checkmark.classList.remove("show");
+        el.payOverlay.classList.add("show");
+        playSound("ok");
+
+        wait(650, function () {
+          el.ringCircle.classList.add("done");
+          el.checkmark.classList.add("show");
+        });
+
+        wait(1400, function () {
+          state.balance += amount;
+          state.lastDeltaType = "received";
+          state.lastDeltaAmount = amount;
+          state.transfers.unshift({
+            id: "tx_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            type: "incoming",
+            amount: amount,
+            sender: state.sender,
+            bankName: state.bank.name,
+            bankImg: state.bank.img,
+            bankCode: state.bank.code,
+            method: state.method,
+            iban: state.iban,
+            ref: "VIR-" + Math.floor(100000 + Math.random() * 900000),
+            date: nowLabel()
+          });
+          savePrefs();
+          renderStack();
+          unlockAll();
+          goScreen(el.screenAccount);
+          el.balanceDisplay.textContent = fmtMoney(state.balance);
+          updateDeltaBadge();
+        });
+      }
+
+      function runCancelTransfer() {
+        if (state.busy || !state.selectedTransferId) return;
+        const orig = state.transfers.find(function (t) { return t.id === state.selectedTransferId; });
+        if (!orig || orig.type === "refund") return;
+
+        state.busy = true;
+        el.payOverlay.setAttribute("data-mode", "validate");
+        el.payOverlay.classList.remove("refusal-black");
+        el.ringCircle.classList.remove("done");
+        el.checkmark.classList.remove("show");
+        el.payOverlay.classList.add("show");
+        playSound("ok");
+
+        wait(650, function () {
+          el.ringCircle.classList.add("done");
+          el.checkmark.classList.add("show");
+        });
+
+        wait(1400, function () {
+          state.balance = Math.max(0, state.balance - orig.amount);
+          state.lastDeltaType = "refunded";
+          state.lastDeltaAmount = orig.amount;
+          orig.type = "refund";
+          state.transfers.unshift({
+            id: "ref_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            type: "refund",
+            amount: orig.amount,
+            sender: orig.sender,
+            bankName: orig.bankName,
+            bankImg: orig.bankImg,
+            bankCode: orig.bankCode,
+            method: orig.method,
+            iban: SENDER_IBAN,
+            ref: "RMB-" + orig.ref,
+            date: nowLabel()
+          });
+          savePrefs();
+          renderStack();
+          unlockAll();
+          goScreen(el.screenAccount);
+          el.balanceDisplay.textContent = fmtMoney(state.balance);
+          updateDeltaBadge();
+        });
+      }
+
+      el.bankHeaderImg.addEventListener("error", function () {
+        el.bankHeaderImg.style.display = "none";
+        el.bankFallbackCode.style.display = "inline";
+      });
+
+      const cbImg = document.querySelector(".cb-logo-wrap img");
+      const cbFb = document.querySelector(".cb-logo-wrap .cb-fallback");
+      if (cbImg && cbFb) {
+        cbImg.addEventListener("error", function () {
+          cbImg.style.display = "none";
+          cbFb.style.display = "flex";
+        });
+      }
+
+      document.querySelectorAll(".bank-option img").forEach(function (img) {
+        img.addEventListener("error", function () {
+          img.style.display = "none";
+        });
+      });
+
+      el.accountHolderInput.addEventListener("input", function () {
+        state.holderName = el.accountHolderInput.value.trim() || DEFAULT_HOLDER;
+        el.accountHolderName.textContent = state.holderName;
+        el.transferHolderName.textContent = state.holderName;
+        el.detailBeneficiary.textContent = state.holderName;
+        savePrefs();
+      });
+
+      el.currencySelect.addEventListener("change", function () {
+        state.currency = el.currencySelect.value;
+        applyAccountAndTransferView();
+        renderStack();
+        if (state.selectedTransferId) {
+          const cur = state.transfers.find(function (t) { return t.id === state.selectedTransferId; });
+          if (cur) {
+            const isRefund = cur.type === "refund";
+            document.getElementById("detailAmount").textContent = (isRefund ? "- " : "+ ") + fmtMoney(cur.amount);
+          }
+        }
+        savePrefs();
+      });
+
+      el.baseBalanceInput.addEventListener("change", function () {
+        const parsed = parseInt(el.baseBalanceInput.value || "0", 10);
+        state.baseBalance = Number.isFinite(parsed) ? Math.max(0, parsed) : DEFAULT_BASE_BALANCE;
+        state.balance = state.baseBalance;
+        state.lastDeltaType = "base";
+        state.lastDeltaAmount = state.baseBalance;
+        el.balanceDisplay.textContent = fmtMoney(state.balance);
+        updateDeltaBadge();
+        savePrefs();
+      });
+
+      el.ibanInput.addEventListener("input", function () {
+        state.iban = el.ibanInput.value.trim() || DEFAULT_IBAN;
+        renderIbanViews();
+        renderStack();
+        savePrefs();
+      });
+
+      el.hideIbanCheckbox.addEventListener("change", function () {
+        state.ibanHidden = !!el.hideIbanCheckbox.checked;
+        renderIbanViews();
+        renderStack();
+        savePrefs();
+      });
+
+      el.senderInput.addEventListener("input", function () {
+        state.sender = el.senderInput.value.trim() || "Émetteur externe";
+        savePrefs();
+      });
+
+      el.soundCheckbox.addEventListener("change", function () {
+        state.soundActive = !!el.soundCheckbox.checked;
+        savePrefs();
+      });
+
+      document.addEventListener("click", function (ev) {
+        const target = ev.target.closest("[data-action]");
+        if (!target) return;
+        const action = target.getAttribute("data-action");
+
+        if (action === "toggle-iban-mask") {
+          state.ibanHidden = !state.ibanHidden;
+          el.hideIbanCheckbox.checked = state.ibanHidden;
+          renderIbanViews();
+          renderStack();
+          savePrefs();
+          return;
+        }
+
+        if (action === "open-settings") {
+          if (state.busy) return;
+          el.accountHolderInput.value = state.holderName;
+          el.currencySelect.value = state.currency;
+          el.baseBalanceInput.value = String(state.baseBalance);
+          el.ibanInput.value = state.iban;
+          el.hideIbanCheckbox.checked = state.ibanHidden;
+          el.senderInput.value = state.sender;
+          el.soundCheckbox.checked = state.soundActive;
+          el.bankModal.classList.add("show");
+          return;
+        }
+
+        if (action === "close-settings" || (action === "close-modal-backdrop" && ev.target === el.bankModal)) {
+          el.bankModal.classList.remove("show");
+          return;
+        }
+
+        if (action === "choose-bank") {
+          state.bank = {
+            name: target.getAttribute("data-bank"),
+            theme: target.getAttribute("data-theme"),
+            img: target.getAttribute("data-img"),
+            code: target.getAttribute("data-code"),
+            color: target.getAttribute("data-color")
+          };
+          applyBankTheme();
+          savePrefs();
+          el.bankModal.classList.remove("show");
+          return;
+        }
+
+        if (action === "toggle-keypad") {
+          el.keypadBox.classList.add("open");
+          el.amountCard.classList.add("editing");
+          return;
+        }
+
+        if (action === "close-keypad") {
+          el.keypadBox.classList.remove("open");
+          el.amountCard.classList.remove("editing");
+          return;
+        }
+
+        if (action === "digit") {
+          const d = target.getAttribute("data-digit");
+          state.digits = state.digits === "0" ? d : state.digits + d;
+          el.amountDisplay.textContent = fmtNum(parseInt(state.digits, 10) || 0);
+          savePrefs();
+          return;
+        }
+
+        if (action === "clear") {
+          state.digits = "0";
+          el.amountDisplay.textContent = "0";
+          savePrefs();
+          return;
+        }
+
+        if (action === "back") {
+          state.digits = state.digits.length > 1 ? state.digits.slice(0, -1) : "0";
+          el.amountDisplay.textContent = fmtNum(parseInt(state.digits, 10) || 0);
+          savePrefs();
+          return;
+        }
+
+        if (action === "select-method") {
+          document.querySelectorAll(".method-btn").forEach(function (b) {
+            b.classList.remove("selected");
+          });
+          target.classList.add("selected");
+          state.method = target.getAttribute("data-method");
+          savePrefs();
+          return;
+        }
+
+        if (action === "confirm") {
+          runTransfer();
+          return;
+        }
+
+        if (action === "new-transfer") {
+          goScreen(el.screenTransfer);
+          return;
+        }
+
+        if (action === "open-detail") {
+          showDetail(target.getAttribute("data-id"));
+          return;
+        }
+
+        if (action === "cancel-transfer") {
+          runCancelTransfer();
+          return;
+        }
+
+        if (action === "back-account") {
+          goScreen(el.screenAccount);
+          return;
+        }
+
+        if (action === "reset-history") {
+          state.transfers = [];
+          state.balance = state.baseBalance;
+          state.lastDeltaType = "base";
+          state.lastDeltaAmount = state.baseBalance;
+          el.balanceDisplay.textContent = fmtMoney(state.balance);
+          updateDeltaBadge();
+          renderStack();
+          savePrefs();
+          return;
+        }
+
+        if (action === "copy-iban") {
+          const rawIban = target.getAttribute("data-raw-iban") || target.textContent;
+          const prevLabel = target.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(rawIban).catch(function () {});
+          }
+          target.textContent = "Copié !";
+          wait(900, function () {
+            target.textContent = prevLabel;
+          });
+        }
+      });
+
+      loadPrefs();
+      applyBankTheme();
+      applyAccountAndTransferView();
+      renderStack();
+      goScreen(el.screenAccount);
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./sw.js").catch(function () {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
