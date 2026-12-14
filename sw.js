@@ -1,4 +1,4 @@
-const CACHE_NAME = "virement-app-v2";
+const CACHE_NAME = "fake-transfert-brand-v7";
 const CORE_ASSETS = [
   "./",
   "./index.html",
